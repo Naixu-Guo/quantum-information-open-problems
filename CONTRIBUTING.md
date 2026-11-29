@@ -31,11 +31,15 @@ The site documents reports without refereeing their proofs; only the maintainer
 team determines Solved/Unsolved. See the [research progress policy](docs/RESEARCH_PROGRESS_POLICY.md)
 for eligible sources, historical reports, and ordinary correction requests.
 
-For agent-assisted additions and revisions, follow the repository's
-[writing-open-problems skill](.claude/skills/writing-open-problems/SKILL.md).
-It covers primary-source verification, semantic duplicate checks, the current
-JSON format, and synchronization of derived outputs. Use the supplied sources
-and ask only for information needed to make the question or attribution precise.
+Before creating a record, search the catalog by title, alternate terminology,
+and source identifiers. Compare the hypotheses and the requested result for
+each close match. If the same question already has a record, update it under
+its existing ID.
+
+Check the attribution and scope of each reported result against its primary
+source. Cite a section, theorem, or equation when available. In the Source
+field, distinguish a question posed by the authors from one inferred from a
+limitation in their paper or formulated by a contributor.
 
 ## Mathematics in submission forms
 
@@ -199,8 +203,8 @@ API/MCP counts. Deleting the active JSON alone is incomplete.
 
 ## Fields and topics
 
-A **field** is one of the seven research areas in `database/tags.json`;
-a **topic** names the central question, resource, or operational task.
+A **field** is a broad research area listed in `database/tags.json`.
+A **topic** names the central question, resource, or operational task.
 Use [the taxonomy guide](database/TAXONOMY.md) for field boundaries and
 examples. Give a problem one primary field and a second only when its
 statement materially spans both, then one to five topics that help a reader
@@ -213,7 +217,9 @@ A new topic should express a useful distinction absent from the registry and
 arrive with its first problem in the same pull request. Keep the registered fields
 fixed unless a maintainer requests a taxonomy revision. Every renamed or
 removed tag must be reconciled across all records, metadata, TeX, and ledger
-exports in the same change.
+exports in the same change. Add renamed field slugs to
+[`shared/field-aliases.json`](shared/field-aliases.json) to preserve existing
+links and filters.
 
 ## Writing rules
 
@@ -289,6 +295,8 @@ The scoped catalog exception also binds the exact problem, progress text, cited
 references, and source URL; it does not classify author-hosted PDFs as archival.
 
 ## Required reviews and checks
+
+Use your own Git identity for commits and credit human contributors in the PR.
 
 Changes to main require a PR, resolved review threads, and all four CI checks
 against the latest main. `@Naixu-Guo` is the sole code owner and the only account

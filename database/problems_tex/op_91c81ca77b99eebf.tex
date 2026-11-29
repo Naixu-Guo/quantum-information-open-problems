@@ -29,7 +29,7 @@ Each adaptive measurement may act on all modes of one copy and an ancilla, but n
 
 \subsection*{Status}
 
-Unsolved
+Solved
 
 \subsection*{Source}
 
@@ -58,23 +58,23 @@ N_{\mathrm{coll}}(m,\varepsilon,\delta)
 
 The displayed definitions, constraints, and target bounds are recorded in Eqs.~\eqref{eq:91c8-4}.
 
-  \item In July 2026, Chen et al. left the necessity of entangled measurements open in Section 6. At that time, the bounds for the stated model were
-  \begin{equation}
+  \item In July 2026, Chen et al. left open whether entangled measurements were necessary (Section 6). The bounds then available for single-copy measurements were those in Eq.~\eqref{eq:91c8-5}:
+\begin{equation}
 \Omega(m^2/\varepsilon^2)
   \leq N_1(m,\varepsilon)
   \leq O(m^4\log m/\varepsilon^2).
 \label{eq:91c8-5}
 \end{equation}
-  The unrestricted Gaussian-state tomography problem should not itself be retained as open. \sourcecite{ref:91c8-bittel25}{Bittel25}\sourcecite{ref:91c8-chen26}{Chen26}
+\sourcecite{ref:91c8-bittel25}{Bittel25}\sourcecite{ref:91c8-chen26}{Chen26}
 
-The displayed definitions, constraints, and target bounds are recorded in Eqs.~\eqref{eq:91c8-5}.
-
-  \item Rubin's September 2026 preprint reports a negative answer to the stated quadratic-rate question. Theorem 1.1 applies to arbitrary adaptive single-copy POVMs with fresh ancillas and no quantum memory between copies, even allowing a non-Gaussian output. Together with Remark 7.7, it gives the updated bracket in Eq.~\eqref{eq:91c8-6} for $0<\varepsilon\leq1/3600$ and success probability $2/3$:
+  \item In September 2026, Rubin reported the bounds in Eq.~\eqref{eq:91c8-6} for $0<\varepsilon\leq1/3600$ and success probability $2/3$ (Theorem~1.1 and Remark~7.7):
 \begin{equation}
 \Omega(m^3/\varepsilon^2)\leq N_1(m,\varepsilon)\leq O(m^4/\varepsilon^2).
 \label{eq:91c8-6}
 \end{equation}
-\sourcecite{ref:91c8-rubin}{Rub26}
+The lower bound allows arbitrary adaptive single-copy measurements, fresh ancillas, and arbitrary output states, with no quantum memory between copies. It rules out the proposed quadratic rate even without the Gaussian-output requirement. \sourcecite{ref:91c8-rubin}{Rub26} (\href{https://github.com/Naixu-Guo/quantum-open-problems/pull/126}{GitHub \#126})
+
+  \item Rubin's November 2026 preprint reports a matching upper bound (Theorem~5.1). For every $0<\varepsilon\leq1$, an adaptive single-copy protocol uses $O(m^3/\varepsilon^2)$ copies and returns a Gaussian state within trace distance $\varepsilon$ with probability at least $2/3$. The bound is uniform over the covariance spectrum, including pure modes, and needs no logarithmic factor. This gives the upper bound asked for in Conjecture~10.1 of the September preprint. \sourcecite{ref:91c8-rubin-nov}{Rub26b}\sourcecite{ref:91c8-rubin}{Rub26}
 \end{itemize}
 
 \subsection*{References}
@@ -89,19 +89,22 @@ The displayed definitions, constraints, and target bounds are recorded in Eqs.~\
 
   \item[\textup{[Rub26]}]\label{ref:91c8-rubin}
   R. Rubin, "Entangled measurements are necessary for optimal tomography of mixed fermionic Gaussian states and of bosonic Gaussian states near the vacuum," arXiv preprint, version 1, 19 September 2026. \href{https://arxiv.org/abs/2609.23189v1}{arXiv:2609.23189v1}.
+
+  \item[\textup{[Rub26b]}]\label{ref:91c8-rubin-nov}
+  R. Rubin, "Sample complexity of learning fermionic and bosonic Gaussian states with single-copy and entangled measurements," arXiv preprint (2026), version 2, 15 November 2026. \href{https://arxiv.org/abs/2611.13428v2}{arXiv:2611.13428v2}.
 \end{enumerate}
 
 \subsection*{Comment}
 
-The original quadratic-rate question and its identity are retained. Rubin reports a negative resolution, not an exact worst-case single-copy rate \sourcecite{ref:91c8-rubin}{Rub26}. The remaining uniform cubic-upper-bound conjecture is recorded separately as \href{https://qiqc-op.com/problem/op_789fc3ddd1f40636/}{Uniform cubic single-copy tomography of fermionic Gaussian states}. Gaussian-only measurements would impose an additional restriction that is not assumed here.
+The answer is no. For $0<\varepsilon\leq1/3600$, the two preprints give $N_1(m,\varepsilon)=\Theta(m^3/\varepsilon^2)$. At the same trace distance and constant success probability, collective measurements need only $\Theta(m^2/\varepsilon^2)$ copies. Allowing arbitrary measurements on one copy at a time still costs a factor of order $m$ in the worst case. \sourcecite{ref:91c8-rubin}{Rub26}\sourcecite{ref:91c8-rubin-nov}{Rub26b}
 
 \subsection*{Field}
 
-Quantum metrology
+Quantum Statistical Inference
 
 \subsection*{Topic}
 
-Quantum estimation; Gaussian quantum information; One-shot and finite-blocklength bounds
+Quantum tomography; Gaussian quantum information; One-shot and finite-blocklength bounds
 
 \subsection*{ID}
 
