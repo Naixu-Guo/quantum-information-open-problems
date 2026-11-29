@@ -3,7 +3,7 @@ id: "01M1Q787QRTQFA5GBSZB7MHW3N"
 schemaVersion: "1.0"
 revision: 7
 createdBy: "01M1VDQX7KEACQQ8KY2HZ5DTFK"
-createdAt: "2026-11-23T05:10:50.236Z"
+createdAt: "2026-11-29T02:10:44.196Z"
 type: "Taxonomy"
 independentTopics: true
 areas: [{"id":"quantum-computation","label":"Quantum Computation","description":""},{"id":"quantum-information-theory","label":"Quantum Information Theory","description":""},{"id":"quantum-statistical-inference","label":"Quantum Statistical Inference","description":""},{"id":"quantum-cryptography","label":"Quantum Cryptography","description":""},{"id":"quantum-resource-theory","label":"Quantum Resource Theory","description":""},{"id":"quantum-error-correction","label":"Quantum Error Correction","description":""},{"id":"quantum-foundations","label":"Quantum Foundations","description":""},{"id":"quantum-dynamics-and-many-body-theory","label":"Quantum Dynamics and Many-Body Theory","description":""}]
