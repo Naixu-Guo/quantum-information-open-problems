@@ -7,6 +7,10 @@ The Quantum Foundations field and the associated field and topic refinements
 follow [issue #125](https://github.com/Naixu-Guo/quantum-open-problems/issues/125),
 proposed by Yujie Zhang (University of Waterloo).
 
+The eight named subject areas follow the [QIP 2027 call for submissions](https://qipconference.org/2027/call/#talk-registration).
+The Zoo retains Quantum Resource Theory as a ninth field for problems about
+resource conversion, distillation, and cost. It does not use an “Other” field.
+
 ## Field boundaries
 
 Use the exact names from `tags.json`. Put the primary field first. Add a
@@ -14,21 +18,28 @@ second field when it captures another central aspect of the question.
 
 | Field | Scope in this catalog |
 | --- | --- |
-| Quantum Computation | Algorithms, computability, circuit and Hamiltonian complexity, gate structure, state preparation, quantum simulation, and verification of quantum computation. |
+| Quantum Algorithms | Algorithms for specified tasks, including query algorithms, circuit synthesis, state preparation, decoding and simulation. Includes implementations of quantum operations and algorithmic costs for individual tasks. |
+| Quantum Complexity | Computational power and its limits: complexity classes, hardness and reductions, computability, proof systems, circuit-class separations, and lower bounds for models of computation. |
 | Quantum Information Theory | Channel capacities, information transmission and compression, channel simulation and structure, information measures, entropy and divergence inequalities, and recoverability. |
-| Quantum Statistical Inference | State and channel discrimination, hypothesis testing, parameter estimation, tomography, Hamiltonian learning, and the measurements and statistical limits of these tasks. |
-| Quantum Cryptography | Secret-key distillation and agreement, private communication, privacy amplification, device-independent security, position-based protocols, and computational primitives such as pseudorandom unitaries and one-way state generators. |
+| Quantum Learning and Tomography | State and channel discrimination, hypothesis testing, parameter estimation, tomography, Hamiltonian learning, and the measurements and statistical limits of these tasks. |
+| Cryptography | Secret-key distillation and agreement, private communication, privacy amplification, device-independent security, position-based protocols, and computational primitives such as pseudorandom unitaries and one-way state generators. |
 | Quantum Resource Theory | The structure, quantification, and conversion of entanglement, magic, thermodynamic and optical resources, and the resource aspects of nonlocality, steering, and causal processes. |
 | Quantum Error Correction | Code constructions and limitations, encoders and decoders, quantum LDPC codes, fault-tolerant logical gates, self-correcting memories, and AME existence with an explicit coding formulation. |
 | Quantum Foundations | The fundamental structure of quantum states, measurements, and processes, including Bell nonlocality, steering, contextuality, classical, quantum, and nonsignalling correlations, SIC-POVMs, mutually unbiased bases, uncertainty, and phase-space nonclassicality. Quantum causal models, including higher-order processes and indefinite causal order, interpretations of quantum mechanics, quantum reference frames, and quantum gravity also belong here. |
-| Quantum Dynamics and Many-Body Theory | Physical evolution and its approximations, open quantum systems, continuous monitoring and control, thermalization and Gibbs sampling, and tensor-network representations of many-body states. |
+| Quantum Many-Body Theory | Physical evolution and its approximations, open quantum systems, continuous monitoring and control, thermalization and Gibbs sampling, and tensor-network representations of many-body states. |
 
-- Generic discrimination and estimation belong in Statistical Inference.
+- Classify the question by what it asks. A linear-size exact QFT circuit and
+  a query-efficient triangle finder belong in Algorithms: their costs describe
+  implementations of specified tasks. The topic “Quantum circuit complexity”
+  can qualify the QFT without adding Complexity as a field. In contrast, a
+  separation from constant-depth circuits, a hardness reduction, or a bound
+  on the power of interactive proofs belongs in Complexity.
+- Generic discrimination and estimation belong in Learning and Tomography.
   A physical sensing or precision-measurement objective also earns the topic
   “Quantum sensing and metrology”. Efficient decoding of a communication
-  code can use Computation and Information Theory with the discrimination
+  code can use Algorithms and Information Theory with the discrimination
   topic. A generalized Stein lemma with specified free channel families can
-  use Resource Theory first and Statistical Inference second.
+  use Resource Theory first and Learning and Tomography second.
 - Classify structural measurement questions in Foundations, including SIC
   existence and symmetry, mutually unbiased basis existence, and Gaussian
   POVM representation. Place statistical Bell tests in Foundations with
@@ -51,8 +62,8 @@ second field when it captures another central aspect of the question.
 - The trace-exponential matrix-word inequality (`op_6cb323ea3ec0b70e`) is
   included as supporting mathematics under Information Theory, with the
   topic “Matrix and entropy inequalities”.
-- Use Dynamics and Many-Body Theory for rigorous effective models, stationary
-  squeezing, monitoring, and thermal-state representations. Add Computation
+- Use Many-Body Theory for rigorous effective models, stationary
+  squeezing, monitoring, and thermal-state representations. Add Algorithms
   when a preparation or simulation algorithm is central, as in Gibbs-sampler
   mixing. Use Resource Theory when a resource cost or conversion under
   specified operations drives the question.

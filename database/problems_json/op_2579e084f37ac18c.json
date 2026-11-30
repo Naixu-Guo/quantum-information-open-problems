@@ -22,7 +22,7 @@
     "posed": null,
     "areaIds": [
       "quantum-resource-theory",
-      "quantum-statistical-inference"
+      "quantum-learning-and-tomography"
     ],
     "topicIds": [
       "quantum-hypothesis-testing",
@@ -38,7 +38,7 @@
   "status": "Unsolved",
   "fields": [
     "Quantum Resource Theory",
-    "Quantum Statistical Inference"
+    "Quantum Learning and Tomography"
   ],
   "topics": [
     "Quantum hypothesis testing",

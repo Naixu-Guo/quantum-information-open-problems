@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-computation"
+      "quantum-algorithms"
     ],
     "topicIds": [
       "quantum-linear-algebra",
@@ -35,7 +35,7 @@
   "title": "Multiplicative sparse-access lower bound for quantum linear systems",
   "status": "Unsolved",
   "fields": [
-    "Quantum Computation"
+    "Quantum Algorithms"
   ],
   "topics": [
     "Quantum linear algebra",

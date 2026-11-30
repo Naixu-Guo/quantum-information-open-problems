@@ -19,7 +19,7 @@
     "origin": "derived",
     "posed": null,
     "areaIds": [
-      "quantum-cryptography",
+      "cryptography",
       "quantum-resource-theory"
     ],
     "topicIds": [
@@ -38,7 +38,7 @@
   "title": "Superactivation of distillable secret key",
   "status": "Unsolved",
   "fields": [
-    "Quantum Cryptography",
+    "Cryptography",
     "Quantum Resource Theory"
   ],
   "topics": [

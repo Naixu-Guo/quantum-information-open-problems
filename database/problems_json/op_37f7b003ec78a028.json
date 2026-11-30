@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": "2016",
     "areaIds": [
-      "quantum-computation"
+      "quantum-complexity"
     ],
     "topicIds": [
       "quantum-magic",
@@ -36,7 +36,7 @@
   "title": "Asymptotic growth of the stabilizer rank of T-state tensor powers",
   "status": "Unsolved",
   "fields": [
-    "Quantum Computation"
+    "Quantum Complexity"
   ],
   "topics": [
     "Quantum magic",

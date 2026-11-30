@@ -19,7 +19,7 @@
     "origin": "derived",
     "posed": "2025",
     "areaIds": [
-      "quantum-statistical-inference"
+      "quantum-learning-and-tomography"
     ],
     "topicIds": [
       "quantum-tomography"
@@ -38,7 +38,7 @@
   "title": "Sample complexity of low-rank tomography with Pauli measurements",
   "status": "Unsolved",
   "fields": [
-    "Quantum Statistical Inference"
+    "Quantum Learning and Tomography"
   ],
   "topics": [
     "Quantum tomography"

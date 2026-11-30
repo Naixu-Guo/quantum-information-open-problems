@@ -1,5 +1,15 @@
 {
-  "quantum-algorithm": "quantum-computation",
+  "quantum-algorithm": [
+    "quantum-algorithms",
+    "quantum-complexity"
+  ],
   "quantum-communication": "quantum-information-theory",
-  "quantum-metrology": "quantum-statistical-inference"
+  "quantum-metrology": "quantum-learning-and-tomography",
+  "quantum-computation": [
+    "quantum-algorithms",
+    "quantum-complexity"
+  ],
+  "quantum-statistical-inference": "quantum-learning-and-tomography",
+  "quantum-dynamics-and-many-body-theory": "quantum-many-body-theory",
+  "quantum-cryptography": "cryptography"
 }

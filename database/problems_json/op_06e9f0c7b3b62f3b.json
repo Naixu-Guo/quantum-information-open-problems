@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-computation",
+      "quantum-algorithms",
       "quantum-resource-theory"
     ],
     "topicIds": [
@@ -34,7 +34,7 @@
   "title": "Multi-slot overhead of virtual channel conjugation",
   "status": "Unsolved",
   "fields": [
-    "Quantum Computation",
+    "Quantum Algorithms",
     "Quantum Resource Theory"
   ],
   "topics": [

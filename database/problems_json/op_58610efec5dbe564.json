@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-cryptography"
+      "cryptography"
     ],
     "topicIds": [
       "privacy-amplification",
@@ -33,7 +33,7 @@
   "title": "Exact privacy-amplification exponent under relative-entropy security",
   "status": "Unsolved",
   "fields": [
-    "Quantum Cryptography"
+    "Cryptography"
   ],
   "topics": [
     "Privacy amplification",

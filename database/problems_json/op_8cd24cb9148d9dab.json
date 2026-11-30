@@ -19,7 +19,7 @@
     "origin": "derived",
     "posed": null,
     "areaIds": [
-      "quantum-computation"
+      "quantum-algorithms"
     ],
     "topicIds": [
       "quantum-circuit-complexity"
@@ -34,7 +34,7 @@
   "title": "Exact CNOT count for arbitrary three-qubit unitaries",
   "status": "Unsolved",
   "fields": [
-    "Quantum Computation"
+    "Quantum Algorithms"
   ],
   "topics": [
     "Quantum circuit complexity"

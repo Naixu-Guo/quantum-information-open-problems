@@ -19,8 +19,8 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-cryptography",
-      "quantum-computation"
+      "cryptography",
+      "quantum-complexity"
     ],
     "topicIds": [
       "quantum-circuit-complexity",
@@ -35,8 +35,8 @@
   "title": "Pseudorandom unitaries from ordinary random two-qubit circuits",
   "status": "Unsolved",
   "fields": [
-    "Quantum Cryptography",
-    "Quantum Computation"
+    "Cryptography",
+    "Quantum Complexity"
   ],
   "topics": [
     "Quantum circuit complexity",

@@ -20,7 +20,7 @@
     "posed": null,
     "areaIds": [
       "quantum-information-theory",
-      "quantum-computation"
+      "quantum-complexity"
     ],
     "topicIds": [
       "quantum-capacity",
@@ -35,7 +35,7 @@
   "status": "Unsolved",
   "fields": [
     "Quantum Information Theory",
-    "Quantum Computation"
+    "Quantum Complexity"
   ],
   "topics": [
     "Quantum capacity",

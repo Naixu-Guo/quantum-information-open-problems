@@ -19,7 +19,7 @@
     "origin": "editor-formulated",
     "posed": null,
     "areaIds": [
-      "quantum-computation"
+      "quantum-algorithms"
     ],
     "topicIds": [
       "random-circuit-sampling",
@@ -36,7 +36,7 @@
   "title": "Sampling weakly depolarized constant-depth random circuits",
   "status": "Unsolved",
   "fields": [
-    "Quantum Computation"
+    "Quantum Algorithms"
   ],
   "topics": [
     "Random circuit sampling",
