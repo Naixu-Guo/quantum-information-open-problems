@@ -28,12 +28,19 @@ second field when it captures another central aspect of the question.
 | Quantum Foundations | The fundamental structure of quantum states, measurements, and processes, including Bell nonlocality, steering, contextuality, classical, quantum, and nonsignalling correlations, SIC-POVMs, mutually unbiased bases, uncertainty, and phase-space nonclassicality. Quantum causal models, including higher-order processes and indefinite causal order, interpretations of quantum mechanics, quantum reference frames, and quantum gravity also belong here. |
 | Quantum Many-Body Theory | Physical evolution and its approximations, open quantum systems, continuous monitoring and control, thermalization and Gibbs sampling, and tensor-network representations of many-body states. |
 
-- Classify the question by what it asks. A linear-size exact QFT circuit and
-  a query-efficient triangle finder belong in Algorithms: their costs describe
-  implementations of specified tasks. The topic “Quantum circuit complexity”
-  can qualify the QFT without adding Complexity as a field. In contrast, a
-  separation from constant-depth circuits, a hardness reduction, or a bound
-  on the power of interactive proofs belongs in Complexity.
+- Use Algorithms for the resource cost of a specified task. This includes
+  both upper and lower bounds: the gate count of the exact QFT, the query
+  complexity of triangle finding, and the worst-case number of sparse-oracle
+  queries needed to solve a quantum linear system. The topic “Quantum circuit
+  complexity” can qualify the QFT without adding Complexity as a field.
+- Algorithms also includes the mathematical criteria used to analyze a
+  particular simulation or sampling algorithm. For amplitude-damped random
+  circuits, decay of conditional mutual information in the classical output
+  distribution is a criterion for efficient sampling; the decay question
+  itself belongs in Algorithms.
+- Use Complexity when the question concerns computational power, such as a
+  circuit-class separation, a hardness reduction, or the power of an
+  interactive proof system.
 - Generic discrimination and estimation belong in Learning and Tomography.
   A physical sensing or precision-measurement objective also earns the topic
   “Quantum sensing and metrology”. Efficient decoding of a communication
