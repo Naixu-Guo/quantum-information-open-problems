@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-cryptography"
+      "cryptography"
     ],
     "topicIds": [
       "computational-complexity-and-computability",
@@ -34,7 +34,7 @@
   "title": "Scalable pseudorandom unitaries with an independent security parameter",
   "status": "Unsolved",
   "fields": [
-    "Quantum Cryptography"
+    "Cryptography"
   ],
   "topics": [
     "Computational complexity and computability",

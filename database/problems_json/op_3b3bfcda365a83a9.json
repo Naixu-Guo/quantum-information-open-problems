@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-computation"
+      "quantum-algorithms"
     ],
     "topicIds": [
       "quantum-circuit-complexity"
@@ -32,7 +32,7 @@
   "title": "Linear-size exact quantum Fourier transform",
   "status": "Unsolved",
   "fields": [
-    "Quantum Computation"
+    "Quantum Algorithms"
   ],
   "topics": [
     "Quantum circuit complexity"

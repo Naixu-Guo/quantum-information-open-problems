@@ -19,7 +19,7 @@
     "origin": "editor-formulated",
     "posed": null,
     "areaIds": [
-      "quantum-statistical-inference"
+      "quantum-learning-and-tomography"
     ],
     "topicIds": [
       "quantum-tomography",
@@ -34,7 +34,7 @@
   "title": "Optimal single-copy tomography of fermionic Gaussian states",
   "status": "Solved",
   "fields": [
-    "Quantum Statistical Inference"
+    "Quantum Learning and Tomography"
   ],
   "topics": [
     "Quantum tomography",

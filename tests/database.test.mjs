@@ -260,8 +260,14 @@ test("built aliases and main adapter preserve every authored record and binary s
   assert.equal(relatedPanel?.match(/href="[^"]*problem\/(op_[a-f0-9]+)\//u)?.[1], "op_ac5fa4581b04f4c2");
   for (const [oldSlug, currentSlug] of Object.entries(fieldAliases)) {
     const page = fs.readFileSync(path.join(output, `tag/${oldSlug}/index.html`), "utf8");
-    assert.ok(page.includes(`href="../${currentSlug}/"`));
-    assert.ok(fs.existsSync(path.join(output, `tag/${currentSlug}/index.html`)));
+    if (Array.isArray(currentSlug)) {
+      for (const target of currentSlug) assert.ok(page.includes(`href="../../tag/${target}/"`));
+      const expected = records.filter(record => record.metadata.areaIds.some(id => currentSlug.includes(id)));
+      assert.deepEqual(new Set(Array.from(page.matchAll(/class="problem-row[^"]*" data-id="([^"]+)"/gu), m => m[1])), new Set(expected.map(r => r.id)));
+    } else {
+      assert.ok(page.includes(`href="../${currentSlug}/"`));
+      assert.ok(fs.existsSync(path.join(output, `tag/${currentSlug}/index.html`)));
+    }
   }
   for (const dir of fs.readdirSync(path.join(output, "tag"))) {
     const page = fs.readFileSync(path.join(output, "tag", dir, "index.html"), "utf8");

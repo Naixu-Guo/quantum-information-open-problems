@@ -19,8 +19,8 @@
     "origin": "editor-formulated",
     "posed": null,
     "areaIds": [
-      "quantum-statistical-inference",
-      "quantum-computation"
+      "quantum-learning-and-tomography",
+      "quantum-algorithms"
     ],
     "topicIds": [
       "hamiltonian-learning",
@@ -35,8 +35,8 @@
   "title": "Unknown-structure Hamiltonian learning from Gibbs states at all temperatures",
   "status": "Unsolved",
   "fields": [
-    "Quantum Statistical Inference",
-    "Quantum Computation"
+    "Quantum Learning and Tomography",
+    "Quantum Algorithms"
   ],
   "topics": [
     "Hamiltonian learning",

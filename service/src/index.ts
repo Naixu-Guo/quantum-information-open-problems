@@ -98,7 +98,7 @@ export interface ProblemRow {
 }
 
 export interface ProblemFilter {
-  status?: string; area?: string; topic?: string; difficulty?: string; text?: string;
+  status?: string; area?: string | string[]; topic?: string; difficulty?: string; text?: string;
   indexedOnly?: boolean; limit?: number; offset?: number; cursor?: string;
   sort?: "title" | "stale" | "relevance" | "edited";
   /** Projection is cursor-scoped; summary keeps the original cursor contract. */
@@ -301,7 +301,11 @@ export class Index {
     const params: (string | number)[] = [];
     if (filter.indexedOnly !== false) clauses.push("indexed = 1");
     if (filter.status) { clauses.push("status = ?"); params.push(filter.status); }
-    if (filter.area) { clauses.push("EXISTS (SELECT 1 FROM json_each(area_ids) WHERE value = ?)"); params.push(filter.area); }
+    if (filter.area) {
+      const ids = Array.isArray(filter.area) ? filter.area : [filter.area];
+      clauses.push("EXISTS (SELECT 1 FROM json_each(area_ids) WHERE value IN (SELECT value FROM json_each(?)))");
+      params.push(JSON.stringify(ids));
+    }
     if (filter.topic) { clauses.push("EXISTS (SELECT 1 FROM json_each(topic_ids) WHERE value = ?)"); params.push(filter.topic); }
     if (filter.difficulty) { clauses.push("difficulty = ?"); params.push(filter.difficulty); }
     const where = clauses.length ? `WHERE ${clauses.join(" AND ")}` : "";

@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-computation"
+      "quantum-algorithms"
     ],
     "topicIds": [
       "random-quantum-circuits"
@@ -32,7 +32,7 @@
   "title": "Exact spectral gap of random Pauli rotations",
   "status": "Solved",
   "fields": [
-    "Quantum Computation"
+    "Quantum Algorithms"
   ],
   "topics": [
     "Random quantum circuits"

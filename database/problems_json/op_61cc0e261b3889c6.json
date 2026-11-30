@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": "2001",
     "areaIds": [
-      "quantum-computation"
+      "quantum-complexity"
     ],
     "topicIds": [
       "computational-complexity-and-computability",
@@ -36,7 +36,7 @@
   "title": "QMA(2) versus QMA",
   "status": "Unsolved",
   "fields": [
-    "Quantum Computation"
+    "Quantum Complexity"
   ],
   "topics": [
     "Computational complexity and computability",

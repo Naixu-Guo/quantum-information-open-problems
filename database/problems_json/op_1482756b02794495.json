@@ -20,7 +20,7 @@
     "posed": null,
     "areaIds": [
       "quantum-information-theory",
-      "quantum-statistical-inference"
+      "quantum-learning-and-tomography"
     ],
     "topicIds": [
       "channel-discrimination",
@@ -36,7 +36,7 @@
   "status": "Unsolved",
   "fields": [
     "Quantum Information Theory",
-    "Quantum Statistical Inference"
+    "Quantum Learning and Tomography"
   ],
   "topics": [
     "Channel discrimination",

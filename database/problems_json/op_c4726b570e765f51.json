@@ -19,7 +19,7 @@
     "origin": "editor-formulated",
     "posed": null,
     "areaIds": [
-      "quantum-cryptography",
+      "cryptography",
       "quantum-information-theory"
     ],
     "topicIds": [
@@ -40,7 +40,7 @@
   "title": "Two-way secret-key capacity of the qubit amplitude-damping channel",
   "status": "Unsolved",
   "fields": [
-    "Quantum Cryptography",
+    "Cryptography",
     "Quantum Information Theory"
   ],
   "topics": [

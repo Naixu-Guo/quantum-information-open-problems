@@ -170,7 +170,10 @@ never an unverified identity redirect. Removed tag pages and query filters
 show their historical problem cohort with current content and statuses.
 Current taxonomy pages use `database/tags.json`. Renamed field URLs redirect
 to the current field. Catalog and service filters accept the former field
-slugs listed in `shared/field-aliases.json`.
+slugs listed in `shared/field-aliases.json`. For a split field, an array lists
+its successors: the old filter returns their union, and the old tag page
+links to both fields. Explicit `?legacyTag=` links still select their original
+historical cohort.
 
 
 ## Merging duplicate records

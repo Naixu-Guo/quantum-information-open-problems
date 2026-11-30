@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-statistical-inference"
+      "quantum-learning-and-tomography"
     ],
     "topicIds": [
       "quantum-hypothesis-testing"
@@ -34,7 +34,7 @@
   "title": "Exact error exponent for quantum state exclusion",
   "status": "Unsolved",
   "fields": [
-    "Quantum Statistical Inference"
+    "Quantum Learning and Tomography"
   ],
   "topics": [
     "Quantum hypothesis testing"

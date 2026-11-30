@@ -21,7 +21,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-statistical-inference",
+      "quantum-learning-and-tomography",
       "quantum-resource-theory"
     ],
     "topicIds": [
@@ -37,7 +37,7 @@
   "title": "Asymptotic metrology with quantum-controlled causal order",
   "status": "Solved",
   "fields": [
-    "Quantum Statistical Inference",
+    "Quantum Learning and Tomography",
     "Quantum Resource Theory"
   ],
   "topics": [

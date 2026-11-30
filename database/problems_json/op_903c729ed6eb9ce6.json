@@ -19,7 +19,7 @@
     "origin": "derived",
     "posed": null,
     "areaIds": [
-      "quantum-computation"
+      "quantum-complexity"
     ],
     "topicIds": [
       "boson-sampling",
@@ -35,7 +35,7 @@
   "title": "Average-case additive hardness of squared complex Gaussian hafnians",
   "status": "Unsolved",
   "fields": [
-    "Quantum Computation"
+    "Quantum Complexity"
   ],
   "topics": [
     "Boson sampling",

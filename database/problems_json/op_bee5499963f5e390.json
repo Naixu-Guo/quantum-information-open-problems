@@ -19,7 +19,7 @@
     "origin": "derived",
     "posed": null,
     "areaIds": [
-      "quantum-computation"
+      "quantum-complexity"
     ],
     "topicIds": [
       "computational-complexity-and-computability"
@@ -32,7 +32,7 @@
   "title": "Minimum number of messages for quantum interactive proofs",
   "status": "Unsolved",
   "fields": [
-    "Quantum Computation"
+    "Quantum Complexity"
   ],
   "topics": [
     "Computational complexity and computability"

@@ -13,7 +13,7 @@ import type { Service } from "./write.ts";
 import { SearchError, type ProblemFilter, type ProblemRow } from "./index.ts";
 import { submit, refresh } from "./write.ts";
 import { watchLedger } from "./refresh.ts";
-import { problemView, frontier, tree, attempts, contributionView, recordView, status, events, referencesOf, commentsOn, reviewQueue, contextBundle, taxonomyView, taxonomyId, actorsView, searchSources, ContextError } from "./read-models.ts";
+import { problemView, frontier, tree, attempts, contributionView, recordView, status, events, referencesOf, commentsOn, reviewQueue, contextBundle, taxonomyView, taxonomyIds, actorsView, searchSources, ContextError } from "./read-models.ts";
 import { currentDecisions, isIndexed, contributionState, catalogState } from "../../contract/src/derive.ts";
 import { validatePayload } from "../../contract/src/validate.ts";
 import { materialize, acceptArtifact, closeRecords, PayloadError, type BatchRecord } from "./payloads.ts";
@@ -157,16 +157,17 @@ function routes(service: Service): Route[] {
     const requestedStatus = query.get("status");
     if (requestedStatus && requestedStatus !== "Solved" && requestedStatus !== "Unsolved") throw new HttpError(400, "status must be Solved or Unsolved");
     const resolveTag = (kind: "areas" | "topics", label: string) => {
-      const id = taxonomyId(current, kind, label);
-      if (!id) throw new HttpError(400, `Unknown ${kind === "areas" ? "area" : "topic"} ${label}; use a label or slug from /api/v1/taxonomy`);
-      return id;
+      const ids = taxonomyIds(current, kind, label);
+      if (!ids.length) throw new HttpError(400, `Unknown ${kind === "areas" ? "area" : "topic"} ${label}; use a label or slug from /api/v1/taxonomy`);
+      return ids;
     };
+    const areas = query.get("area") ? resolveTag("areas", query.get("area")!) : [];
     const sort = query.get("sort");
     if (sort && !["relevance", "edited", "title", "stale"].includes(sort)) throw new HttpError(400, "Unknown problem sort");
     return {
       ...(requestedStatus ? { status: requestedStatus } : {}),
-      ...(query.get("area") ? { area: resolveTag("areas", query.get("area")!) } : {}),
-      ...(query.get("topic") ? { topic: resolveTag("topics", query.get("topic")!) } : {}),
+      ...(areas.length ? { area: areas.length === 1 ? areas[0]! : areas } : {}),
+      ...(query.get("topic") ? { topic: resolveTag("topics", query.get("topic")!)[0]! } : {}),
       ...(query.get("difficulty") ? { difficulty: query.get("difficulty")! } : {}),
       ...(query.get("text") ? { text: query.get("text")! } : {}),
       ...(query.has("cursor") ? { cursor: query.get("cursor")! } : {}),

@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-computation",
+      "quantum-algorithms",
       "quantum-information-theory"
     ],
     "topicIds": [
@@ -35,7 +35,7 @@
   "title": "Uniformly efficient HSW pretty-good decoding",
   "status": "Unsolved",
   "fields": [
-    "Quantum Computation",
+    "Quantum Algorithms",
     "Quantum Information Theory"
   ],
   "topics": [

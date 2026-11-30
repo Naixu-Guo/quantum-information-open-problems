@@ -241,6 +241,9 @@
     const fieldSlugs = new Set(fieldButtons.map((button) => button.dataset.field));
     const topicSlugs = new Set(topicSelect ? [...topicSelect.options].map((option) => option.value) : []);
     const fieldAliases = window.QIQCOP_FIELD_ALIASES || {};
+    const splitTargets = (key) => Object.hasOwn(fieldAliases, key) && Array.isArray(fieldAliases[key])
+      ? fieldAliases[key].filter((target) => fieldSlugs.has(target)) : [];
+    const knownField = (key) => fieldSlugs.has(key) || splitTargets(key).length > 0;
     const resolveField = (key) => {
       if (!key || fieldSlugs.has(key) || !Object.hasOwn(fieldAliases, key)) return key;
       const current = fieldAliases[key];
@@ -258,14 +261,14 @@
     const historicalTag = params.get("legacyTag");
     state.legacyTag = [historicalTag, legacyTag, state.field, params.get("topic")]
       .find((key) => key && Object.hasOwn(historicalTags, key) && Array.isArray(historicalTags[key]?.ids)
-        && (key === historicalTag || (!fieldSlugs.has(key) && !topicSlugs.has(key)))) || "";
+        && (key === historicalTag || (!knownField(key) && !topicSlugs.has(key)))) || "";
     // Links written before the taxonomy was split use ?tag=; honour them.
     if (legacyTag) {
-      if (fieldSlugs.has(legacyTag) && state.field === "all") state.field = legacyTag;
+      if (knownField(legacyTag) && state.field === "all") state.field = legacyTag;
       else if (topicSlugs.has(legacyTag) && state.topic === "all") state.topic = legacyTag;
     }
     if (!["all", "unsolved", "solved"].includes(state.status)) state.status = "all";
-    if (!fieldSlugs.has(state.field)) state.field = "all";
+    if (!knownField(state.field)) state.field = "all";
     if (!topicSlugs.has(state.topic)) state.topic = "all";
     if (!sortSelect || ![...sortSelect.options].some((option) => option.value === state.sort)) state.sort = "updated";
     if (searchInput) searchInput.value = params.get("q") || "";
@@ -273,7 +276,7 @@
     if (sortSelect) sortSelect.value = state.sort;
 
     const activate = (buttons, attr, value) => buttons.forEach((button) => {
-      const active = button.dataset[attr] === value;
+      const active = button.dataset[attr] === value || (attr === "field" && splitTargets(value).includes(button.dataset.field));
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
     });
@@ -284,9 +287,11 @@
     const apply = () => {
       const terms = state.q.split(/\s+/).filter(Boolean);
       let visible = 0;
+      const split = splitTargets(state.field);
+      const selectedFields = split.length ? split : [state.field];
       rows.forEach((row) => {
         const matchesStatus = state.status === "all" || row.dataset.status === state.status;
-        const matchesField = state.field === "all" || row.dataset.fields.split(" ").includes(state.field);
+        const matchesField = state.field === "all" || row.dataset.fields.split(" ").some((slug) => selectedFields.includes(slug));
         const matchesTopic = state.topic === "all" || row.dataset.topics.split(" ").includes(state.topic);
         const haystack = row.dataset.search;
         const matchesQuery = terms.every((term) => haystack.includes(term));

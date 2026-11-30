@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-computation",
+      "quantum-algorithms",
       "quantum-resource-theory"
     ],
     "topicIds": [
@@ -36,7 +36,7 @@
   "title": "Polynomial-time local-unitary equivalence of graph states",
   "status": "Unsolved",
   "fields": [
-    "Quantum Computation",
+    "Quantum Algorithms",
     "Quantum Resource Theory"
   ],
   "topics": [

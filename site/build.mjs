@@ -331,9 +331,19 @@ write("data/legacy-tags.js", `window.QIQCOP_LEGACY_TAGS = ${JSON.stringify(histo
 const directoryPath = path.join(outDir, "problems/index.html");
 fs.writeFileSync(directoryPath, fs.readFileSync(directoryPath, "utf8").replace("</head>", '<script src="../data/legacy-tags.js"></script></head>'));
 for (const [oldSlug, newSlug] of Object.entries(fieldAliases)) {
-  const field = taxonomy.fields.find((name) => slug(name) === newSlug);
-  if (fieldCounts.has(field) && !fs.existsSync(path.join(outDir, `tag/${oldSlug}/index.html`))) {
-    write(`tag/${oldSlug}/index.html`, redirect(`../${newSlug}/`, field));
+  const page = `tag/${oldSlug}/index.html`;
+  if (fs.existsSync(path.join(outDir, page))) throw new Error(`Field alias shadows a current tag: ${oldSlug}`);
+  const targets = (Array.isArray(newSlug) ? newSlug : [newSlug]).map((id) => {
+    const name = taxonomy.fields.find((field) => slug(field) === id);
+    if (!name) throw new Error(`Unknown field alias target: ${id}`);
+    return name;
+  });
+  if (targets.length === 1) {
+    write(page, redirect(`../${slug(targets[0])}/`, targets[0]));
+  } else {
+    const tagged = records.filter((record) => record.fields.some((field) => targets.includes(field)));
+    write(page, renderTagPage({ config, root: "../../", kind: "field", tag: oldSlug.replaceAll("-", " "),
+      tagSlug: oldSlug, records: tagged, related: new Map(), successors: targets }));
   }
 }
 for (const [key, entry] of Object.entries(historicalTags)) {
