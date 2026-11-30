@@ -19,8 +19,8 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-statistical-inference",
-      "quantum-computation"
+      "quantum-learning-and-tomography",
+      "quantum-algorithms"
     ],
     "topicIds": [
       "hamiltonian-learning",
@@ -35,8 +35,8 @@
   "title": "Sparse Hamiltonian learning without short-time control",
   "status": "Unsolved",
   "fields": [
-    "Quantum Statistical Inference",
-    "Quantum Computation"
+    "Quantum Learning and Tomography",
+    "Quantum Algorithms"
   ],
   "topics": [
     "Hamiltonian learning",

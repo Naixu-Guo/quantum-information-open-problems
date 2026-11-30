@@ -61,7 +61,7 @@ research details for a filtered set without first collecting IDs and issuing
 individual detail calls:
 
 ```json
-{"area":"quantum-computation","status":"Unsolved","view":"research"}
+{"area":"quantum-algorithms","status":"Unsolved","view":"research"}
 ```
 
 Research search returns `qop-search-research/1`. Every result has the same complete

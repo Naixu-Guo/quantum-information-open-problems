@@ -301,7 +301,7 @@ test("maintained catalog research workflows through the official HTTP SDK", { ti
       { status: "Unsolved", sort: "title" },
     ]) {
       const summary = await call<SearchPage>("search_problems", { ...filters, limit: 200 });
-      const expectedRecords = records.filter(record => record.status === "Unsolved" && (!filters.area || record.fields.includes(filters.area)));
+      const expectedRecords = records.filter(record => record.status === "Unsolved" && (!filters.area || record.fields.some(f => ["Quantum Algorithms", "Quantum Complexity"].includes(f))));
       assert.deepEqual(new Set(ids(summary)), new Set(expectedRecords.map(record => record.ulid)));
       const collected: string[] = [];
       let cursor: string | undefined;

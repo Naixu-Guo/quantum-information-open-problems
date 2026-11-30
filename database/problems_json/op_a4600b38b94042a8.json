@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-statistical-inference"
+      "quantum-learning-and-tomography"
     ],
     "topicIds": [
       "channel-discrimination",
@@ -34,7 +34,7 @@
   "title": "Parallel versus nested-adaptive superchannel discrimination",
   "status": "Unsolved",
   "fields": [
-    "Quantum Statistical Inference"
+    "Quantum Learning and Tomography"
   ],
   "topics": [
     "Channel discrimination",

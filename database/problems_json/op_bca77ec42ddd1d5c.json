@@ -21,7 +21,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-computation"
+      "quantum-complexity"
     ],
     "topicIds": [
       "hamiltonian-complexity",
@@ -35,7 +35,7 @@
   "title": "The quantum PCP conjecture",
   "status": "Unsolved",
   "fields": [
-    "Quantum Computation"
+    "Quantum Complexity"
   ],
   "topics": [
     "Hamiltonian complexity",

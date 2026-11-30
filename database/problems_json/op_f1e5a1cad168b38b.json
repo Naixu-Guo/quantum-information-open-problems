@@ -21,7 +21,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-cryptography",
+      "cryptography",
       "quantum-resource-theory"
     ],
     "topicIds": [
@@ -36,7 +36,7 @@
   "title": "Honest-party lockability of distillable key",
   "status": "Unsolved",
   "fields": [
-    "Quantum Cryptography",
+    "Cryptography",
     "Quantum Resource Theory"
   ],
   "topics": [

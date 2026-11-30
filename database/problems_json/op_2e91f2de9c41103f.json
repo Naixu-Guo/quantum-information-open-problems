@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-cryptography"
+      "cryptography"
     ],
     "topicIds": [
       "secret-key-capacity",
@@ -37,7 +37,7 @@
   "title": "Secret-key capacity of thermal attenuators and amplifiers",
   "status": "Unsolved",
   "fields": [
-    "Quantum Cryptography"
+    "Cryptography"
   ],
   "topics": [
     "Secret-key capacity",

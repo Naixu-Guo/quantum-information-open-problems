@@ -20,7 +20,7 @@
     "posed": null,
     "areaIds": [
       "quantum-information-theory",
-      "quantum-cryptography"
+      "cryptography"
     ],
     "topicIds": [
       "private-capacity",
@@ -39,7 +39,7 @@
   "status": "Unsolved",
   "fields": [
     "Quantum Information Theory",
-    "Quantum Cryptography"
+    "Cryptography"
   ],
   "topics": [
     "Private capacity",

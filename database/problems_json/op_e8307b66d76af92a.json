@@ -19,7 +19,7 @@
     "origin": "editor-formulated",
     "posed": null,
     "areaIds": [
-      "quantum-cryptography"
+      "cryptography"
     ],
     "topicIds": [
       "computational-complexity-and-computability",
@@ -33,7 +33,7 @@
   "title": "One-way state generation from private Hamiltonian phase states",
   "status": "Unsolved",
   "fields": [
-    "Quantum Cryptography"
+    "Cryptography"
   ],
   "topics": [
     "Computational complexity and computability",

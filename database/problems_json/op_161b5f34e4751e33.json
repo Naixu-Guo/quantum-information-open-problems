@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-statistical-inference"
+      "quantum-learning-and-tomography"
     ],
     "topicIds": [
       "quantum-tomography"
@@ -35,7 +35,7 @@
   "title": "Polynomial fractional coloring for Pauli shadow tomography",
   "status": "Unsolved",
   "fields": [
-    "Quantum Statistical Inference"
+    "Quantum Learning and Tomography"
   ],
   "topics": [
     "Quantum tomography"

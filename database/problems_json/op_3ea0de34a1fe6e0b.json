@@ -20,7 +20,7 @@
     "posed": null,
     "areaIds": [
       "quantum-information-theory",
-      "quantum-cryptography"
+      "cryptography"
     ],
     "topicIds": [
       "quantum-capacity",
@@ -36,7 +36,7 @@
   "status": "Solved",
   "fields": [
     "Quantum Information Theory",
-    "Quantum Cryptography"
+    "Cryptography"
   ],
   "topics": [
     "Quantum capacity",

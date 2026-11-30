@@ -19,7 +19,7 @@
     "origin": "derived",
     "posed": null,
     "areaIds": [
-      "quantum-dynamics-and-many-body-theory"
+      "quantum-many-body-theory"
     ],
     "topicIds": [
       "rotating-wave-approximation"
@@ -32,7 +32,7 @@
   "title": "Compact-time validity of the rotating wave approximation",
   "status": "Solved",
   "fields": [
-    "Quantum Dynamics and Many-Body Theory"
+    "Quantum Many-Body Theory"
   ],
   "topics": [
     "Rotating-wave approximation"

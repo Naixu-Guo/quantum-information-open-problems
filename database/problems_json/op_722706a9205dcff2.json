@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": "2025-12-29",
     "areaIds": [
-      "quantum-dynamics-and-many-body-theory",
+      "quantum-many-body-theory",
       "quantum-information-theory"
     ],
     "topicIds": [
@@ -40,7 +40,7 @@
   "title": "Loss of mixed unitarity after a positive time in a quantum dynamical semigroup",
   "status": "Unsolved",
   "fields": [
-    "Quantum Dynamics and Many-Body Theory",
+    "Quantum Many-Body Theory",
     "Quantum Information Theory"
   ],
   "topics": [

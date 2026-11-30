@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-cryptography"
+      "cryptography"
     ],
     "topicIds": [
       "superactivation",
@@ -35,7 +35,7 @@
   "title": "Superactivation of bipartite classical secret-key rates",
   "status": "Unsolved",
   "fields": [
-    "Quantum Cryptography"
+    "Cryptography"
   ],
   "topics": [
     "Superactivation",
