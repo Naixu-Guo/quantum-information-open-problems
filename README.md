@@ -24,6 +24,8 @@ Proposals enter the project inbox for review before publication. You can also
 [open an issue](https://github.com/Naixu-Guo/quantum-open-problems/issues/new/choose)
 with a GitHub account.
 See the [contribution guide](CONTRIBUTING.md) for authoring a record by pull request.
+Follow the [problem writing guide](database/WRITING_GUIDE.md) for prose,
+mathematical notation, and the TeX and HTML versions of an item.
 Please cite the original research sources when using a problem or result.
 
 ## License

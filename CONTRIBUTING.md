@@ -16,6 +16,10 @@ draft is restored while that option is unavailable, the form keeps the draft
 and prevents sending it with named credit. The rest of this guide is for
 people who write the record themselves.
 
+Read the [problem writing guide](database/WRITING_GUIDE.md) before writing or
+revising an item in TeX or HTML. It defines the conventions for prose,
+mathematical symbols, equations, citations, and HTML presentation.
+
 For an existing problem, use [Submit a progress report](https://qiqc-op.com/contribute/progress/).
 Every new research report requires an archival manuscript or paper link.
 Catalog PRs additionally recognize only the exact source exception documented
@@ -223,23 +227,10 @@ links and filters.
 
 ## Writing rules
 
-- Begin with the open question in one direct sentence, then give only the
-  definitions and notation needed to make it precise. State domains,
-  hypotheses, parameter ranges, and quantifier order explicitly.
-- Number every displayed equation with `\begin{equation}...\label{eq:...}`
-  and cite it with `\eqref`. Unlabeled displays fail the build.
-- Document actual research-progress reports with their relevant sources.
-  Use compact direct hyperlinks for historical GitHub reports, including partial,
-  disputed, closed, or withdrawn reports; add only a brief qualifier when needed.
-  Preserve provenance in the linked thread and inventory without repeating dates,
-  author details, or review discussion in the panel. Do not present inclusion as
-  verification of the mathematics or import internal editorial or engineering work.
-- Use alpha-style keys such as `[BDSW96]` and cite every reference at least
-  once with `\sourcecite`. Every citation must point to an entry in the same
-  record.
-- Do not refer to other problems in the statement; put relations in Comment.
-- Labels are local to a record. Use a prefix unique to the record (for example
-  `eq:a1b2-capacity`) to keep them readable.
+Follow [database/WRITING_GUIDE.md](database/WRITING_GUIDE.md) for problem prose,
+mathematical notation, inline math, displayed equations, references, and HTML
+presentation.
+Use [database/_template.tex](database/_template.tex) for the section layout.
 
 ## Status semantics
 
@@ -261,16 +252,9 @@ existing progress entries. Progress on a nearby variant does not set a status.
 
 ## Supported TeX
 
-Text mode supports the constructs used by the collection: `\emph`, `\textbf`,
-`\texttt`, `\textup`, `\href`, `\url`, quotes and dashes, accents
-(`\'e`, `\"u`, `\v{s}`, `\.{Z}`, ...), `\ss`, `\l`, `\L`, `\DJ`, `\newline`,
-`itemize` and `enumerate`, `\sourcecite`, and `\eqref`. Mathematics passes
-through to MathJax with record-local equation references resolved. External
-`\\href` and `\\url` targets must be absolute `http://` or `https://` URLs;
-the build checks these targets in prose, references, and mathematics.
-An unsupported text-mode command stops the build
-with the offending fragment; extend `site/lib/tex.mjs` if a new construct is
-genuinely needed.
+See [Supported TeX and HTML rendering](database/WRITING_GUIDE.md#supported-tex-and-html-rendering)
+in the problem writing guide for supported commands, MathJax behavior, and link
+and macro restrictions.
 
 ## Reporting progress without a pull request
 
@@ -308,6 +292,3 @@ The owner can merge an explicitly authorized PR directly through an owner-only
 PR bypass, including PRs they authored or last pushed. CI checks and resolved
 review threads still apply. See [security operations](docs/SECURITY_OPERATIONS.md) for the merge policy
 and deployment boundaries.
-
-Do not define TeX macros or aliases in records: write expressions with standard
-commands, using `\operatorname` for named operators.
