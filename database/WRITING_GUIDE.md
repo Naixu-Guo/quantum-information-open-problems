@@ -117,6 +117,8 @@ Extend [the TeX converter](../site/lib/tex.mjs) if a new construct is needed.
 The build rejects TeX macro definitions and aliases in authored records.
 Provide any shared notation commands through the host document's preamble or
 the page's MathJax configuration.
+For example, a standalone LaTeX document can load `\usepackage{braket}`
+in its preamble to use `\bra` and `\ket`.
 
 ## HTML problem pages
 
