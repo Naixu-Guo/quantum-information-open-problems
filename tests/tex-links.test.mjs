@@ -111,6 +111,59 @@ test("legacy arXiv identifiers remain plain citation text", () => {
   assert.equal(entry.buttonText, "arXiv");
 });
 
+function actualBibliography(id, key) {
+  const item = renderRecord(JSON.parse(fs.readFileSync(path.join(root, `database/problems_json/${id}.json`))));
+  const config = JSON.parse(fs.readFileSync(path.join(root, "site/config.json")));
+  const dates = { today: "2026-12-02", created: "2026-12-02", updated: "2026-12-02", revisions: 1 };
+  const page = renderProblemPage({ record: { ...item, dates }, config, root: "../../", related: [], dates });
+  const reference = item.references.find(entry => entry.key === key);
+  assert.ok(reference);
+  const start = page.indexOf(`id="${reference.anchor}"`);
+  assert.ok(start > 0);
+  return page.slice(start, page.indexOf("</div>", start));
+}
+
+test("non-archive bibliography links preserve their authored labels and targets", () => {
+  const html = actualBibliography("op_89fb664ba06ba5de", "TJ26");
+  const proof = "https://github.com/Naixu-Guo/quantum-open-problems/blob/main/database/proofs/pure-loss-second-order.md";
+  const lean = "https://github.com/Ivann1242/pure-loss-second-order-lean";
+  assert.ok(html.includes(`<a href="${proof}" rel="noreferrer">Proof note</a>`));
+  assert.ok(html.includes(`<a href="${lean}" rel="noreferrer">Lean verification</a>`));
+  assert.doesNotMatch(html, />link<\/a>/u);
+  assert.equal(html.split(`href="${proof}"`).length - 1, 1);
+  assert.equal(html.split(`href="${lean}"`).length - 1, 1);
+});
+
+test("arXiv buttons open the revisions printed in maintained bibliography entries", () => {
+  for (const [problem, key, id] of [
+    ["op_43d4aca67bd52554", "KG26", "2608.15870v2"],
+    ["op_0c86d9293aba3b01", "RBR+26", "2508.04777v3"],
+  ]) {
+    const item = JSON.parse(fs.readFileSync(path.join(root, `database/problems_json/${problem}.json`)));
+    const reference = item.references.find(entry => entry.tex.includes(id));
+    assert.ok(reference, key);
+    const html = actualBibliography(problem, reference.key);
+    assert.ok(html.includes(`arXiv:${id}`));
+    assert.ok(html.includes(`<a href="https://arxiv.org/abs/${id}" rel="noreferrer" class="ref-link ref-arxiv">arXiv</a>`));
+    assert.ok(!html.includes(`href="https://arxiv.org/abs/${id.replace(/v\d+$/u, "")}"`));
+  }
+  const [plain] = bibliographyEntries([
+    String.raw`arXiv:2606.06287v2. \href{https://arxiv.org/abs/2606.06287}{Abstract}.`
+  ]);
+  assert.ok(plain.buttons.includes('href="https://arxiv.org/abs/2606.06287v2"'));
+});
+
+test("Hexagon bibliography identifiers remain plain text beside a short versioned button", () => {
+  const [entry] = bibliographyEntries([
+    String.raw`Author, “Paper,” Hexagon:2611.01104v1 (2026). \href{https://hexagonmath.org/2611.01104v1}{Hexagon}.`
+  ]);
+  assert.doesNotMatch(entry.citation, /<a\b/u);
+  assert.equal(entry.text.split("2611.01104v1").length - 1, 1);
+  assert.doesNotMatch(entry.text, /\.\s*Hexagon\./u);
+  assert.equal(entry.buttonText, "Hexagon");
+  assert.ok(entry.buttons.includes('href="https://hexagonmath.org/2611.01104v1"'));
+});
+
 test("records cannot define macros or aliases that evade link validation", () => {
   const payloads = [
     String.raw`\newcommand{\h}{\href}\h{javascript:alert(1)}{x}`,

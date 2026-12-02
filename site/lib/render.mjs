@@ -323,6 +323,7 @@ const arxivPaperUrl = new RegExp(
 );
 const printedArxivIds = new RegExp(`\\b${arxivIdPattern}\\b`, "giu");
 const citedArxivLabels = new RegExp(String.raw`\\href\{([^}]+)\}\{arxiv:(${arxivIdPattern})\}`, "giu");
+const hexagonPaperUrl = /^https:\/\/hexagonmath\.org\/(?:(?:abs|pdf)\/)?(\d{2}(?:0[1-9]|1[0-2])\.\d{5}(?:v[1-9]\d*)?)\/?$/u;
 const zenodoDoiUrl = /^https?:\/\/(?:dx\.)?doi\.org\/10\.5281\/zenodo\.([1-9]\d*)\/?(?:[?#].*)?$/iu;
 const zenodoRecordUrl = /^https?:\/\/(?:www\.)?zenodo\.org\/records?\/([1-9]\d*)(?:\/files\/[^/?#]+)?\/?(?:[?#].*)?$/iu;
 const printedZenodoIds = /\bzenodo(?:\.org\/records?\/|\.|(?:\s+(?:record|preprint|manuscript))?[\s:#]+)([1-9]\d*)\b/giu;
@@ -371,16 +372,31 @@ function renderReferenceBody(entry, equations = []) {
   }
   if (!entry.links.length && !doiIds.size) return entry.html;
   const cited = new Map(Array.from(entry.tex.matchAll(citedArxivLabels), ([, url, id]) => [url, id]));
-  const links = entry.links.map((link) => {
+  let links = entry.links.map((link) => {
     const urlId = arxivPaperUrl.exec(link.url)?.[1];
     const labelId = cited.get(link.url);
     // Some authors pin a revision in the label of an unversioned abstract link.
     const arxivId = labelId && labelId.replace(/v\d+$/i, "") === urlId ? labelId : urlId;
     const zenodoId = (zenodoDoiUrl.exec(link.url) ?? zenodoRecordUrl.exec(link.url))?.[1];
-    return { ...link, arxivId, zenodoId };
+    const hexagonId = hexagonPaperUrl.exec(link.url)?.[1];
+    return { ...link, arxivId, zenodoId, hexagonId };
   });
-  const pinnedIds = links.map((link) => link.arxivId).filter((id) => id && /v\d+$/i.test(id));
+  const pinnedIds = [...links.map((link) => link.arxivId),
+    ...Array.from(entry.text.matchAll(printedArxivIds), ([id]) => id)]
+    .filter((id) => id && /v\d+$/i.test(id) && links.some((link) => link.arxivId && arxivBase(link.arxivId) === arxivBase(id)));
   const versions = Map.groupBy(new Set(pinnedIds), arxivBase);
+  links = links.map((link) => {
+    const pinned = link.arxivId && versions.get(arxivBase(link.arxivId));
+    const arxivId = link.arxivId && !/v\d+$/i.test(link.arxivId) && pinned?.length === 1 ? pinned[0] : link.arxivId;
+    const urlId = arxivPaperUrl.exec(link.url)?.[1];
+    if (urlId && arxivId !== urlId && link.kind !== "doi") {
+      const target = new URL(link.url);
+      target.pathname = target.pathname.replace(urlId, arxivId);
+      return { ...link, arxivId, url: target.href, authoredUrl: link.url };
+    }
+    return { ...link, arxivId };
+  });
+  const archiveLink = (link) => link.kind === "doi" || link.arxivId || link.zenodoId || link.hexagonId;
   const revision = new Set(pinnedIds).size === 1 ? pinnedIds[0].match(/v(\d+)$/i)[1] : undefined;
   const printed = new Set();
   const printedZenodo = new Set(Array.from(entry.text.matchAll(printedZenodoIds), (match) => match[1]));
@@ -390,8 +406,10 @@ function renderReferenceBody(entry, equations = []) {
   const venueHtml = hasArchive ? source.replace(/<(a|em|strong|code|span)\b[^>]*>[\s\S]*?<\/\1>|<[^>]+>|[^<]+/gu,
     (part) => part.startsWith("<") ? part : formatArchiveVenue(part, doiIds, revision)) : source;
   const citation = venueHtml
+    .replace(/<a href="([^"]+)" rel="noreferrer">Hexagon<\/a>[;.,]?/gu, (anchor, url) =>
+      links.some((link) => link.hexagonId && escape(link.url) === url) ? "" : anchor)
     .replace(/<a href="([^"]+)" rel="noreferrer">([^<]*)<\/a>/gu, (anchor, url, label) => {
-      return links.some((link) => escape(link.url) === url) ? label : anchor;
+      return links.some((link) => archiveLink(link) && escape(link.authoredUrl ?? link.url) === url) ? label : anchor;
     })
     // Upgrade an existing number in the prose only when the cited revision is unambiguous.
     .replace(/<[^>]+>|[^<]+/gu, (part) => part.startsWith("<") ? part : part.replace(printedArxivIds, (id) => {
@@ -405,7 +423,9 @@ function renderReferenceBody(entry, equations = []) {
   const identifiers = [];
   const badges = [];
   const zenodoRecords = new Set(doiIds);
-  for (const { kind, url, arxivId, zenodoId } of links) {
+  for (const link of links) {
+    if (!archiveLink(link)) continue;
+    const { kind, url, arxivId, zenodoId, hexagonId } = link;
     const id = arxivId?.toLowerCase();
     if (id && !printed.has(id) && !versions.has(id)) {
       identifiers.push(escape(`arXiv:${arxivId}`));
@@ -419,7 +439,8 @@ function renderReferenceBody(entry, equations = []) {
       }
       if (!url.includes("/files/")) continue;
     }
-    const label = zenodoId ? "file" : kind === "doi" ? "DOI" : arxivId ? "arXiv" : "link";
+    if (hexagonId && !entry.text.includes(hexagonId)) identifiers.push(`Hexagon:${escape(hexagonId)}`);
+    const label = zenodoId ? "file" : kind === "doi" ? "DOI" : arxivId ? "arXiv" : "Hexagon";
     badges.push(`<a href="${escape(url)}" rel="noreferrer" class="ref-link ref-${kind}">${label}</a>`);
   }
   for (const id of zenodoRecords) {
