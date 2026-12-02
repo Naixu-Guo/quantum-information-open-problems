@@ -29,6 +29,7 @@ database/            The content. One JSON record per problem, its TeX form, and
   metadata.json             Pinned identifier crosswalk, provenance, and migration epoch.
   actors.json               The system actor responsible for the metadata migration.
   _template.json, _template.tex
+  WRITING_GUIDE.md           Writing conventions for TeX and HTML problem items.
   README.md
 site/                The static-site generator (no dependencies beyond Node).
   build.mjs          Validates every record and writes the site to dist/.
@@ -47,8 +48,9 @@ scripts/             Maintenance helpers.
 dist/                Generated site. Ignored by git; rebuilt by the build.
 ```
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md) for writing problem records.
-[CLAUDE.md](../CLAUDE.md) lists the conventions that every change must respect.
+Read the [problem writing guide](../database/WRITING_GUIDE.md) for TeX and HTML
+content and [CONTRIBUTING.md](../CONTRIBUTING.md) for record fields and the
+contribution workflow.
 Backend and component documentation lives in the [service guide](../service/README.md),
 [web app guide](../web/README.md), [contract guide](../contract/README.md), and
 [MCP adapter guide](../mcp/README.md).
@@ -68,6 +70,8 @@ Backend and component documentation lives in the [service guide](../service/READ
 - **JSON is the source of truth.** `database/problems_json/` is what the site
   is built from; `database/problems_tex/` is derived from it and must agree.
 - **Generated output is never edited.** `dist/` is rebuilt from `database/`.
+- Problem pages use a single centered column. Use red for Unsolved and cyan
+  for Solved. Display fields first as solid pills, followed by outlined topics.
 
 ## Build and preview
 
@@ -106,7 +110,8 @@ well as the contract dependencies. The static-site build itself needs neither.
 1. Run `node scripts/new-problem-id.mjs --create` to create a record scaffold
    in `database/problems_json/` with fresh permanent identifiers. Use
    `database/_template.json` as a format reference; do not reuse its example IDs.
-2. Fill in the fields following [CONTRIBUTING.md](../CONTRIBUTING.md).
+2. Fill in the fields following [CONTRIBUTING.md](../CONTRIBUTING.md) and the
+   [problem writing guide](../database/WRITING_GUIDE.md).
 3. Run `node scripts/migrate-metadata.mjs` to initialize metadata and sync
    taxonomy IDs, then `node scripts/sync-tex.mjs` to write `database/problems_tex/<id>.tex`,
    then `node site/build.mjs`, and check the generated page.
@@ -195,10 +200,9 @@ the `npm run handoff-catalog` authoring handoff.
 3. `site/lib/render.mjs` produces the pages from those records.
 4. `site/build.mjs` checks the set (unique IDs, file names matching IDs,
    canonical fields and topics in the right numbers, JSON and TeX in step),
-   computes related problems from shared topics and fields (a shared topic
-   counts twice as much as a shared field), reads edit dates from git history,
-   appends content hashes to asset links so browsers refetch changed files,
-   and writes everything under `dist/`.
+   lists authored problem links before suggestions based on shared topics,
+   reads edit dates from git history, appends content hashes to asset links
+   so browsers refetch changed files, and writes everything under `dist/`.
 
 Mathematics is typeset in the browser by MathJax 4 (SVG output), so equations
 scale with zoom and render the same across browsers. Fonts come from Google
@@ -227,10 +231,10 @@ contribution form's endpoint and CAPTCHA keys.
 
 ### Contribution form
 
-`/contribute/` accepts proposals without a GitHub account. The static form posts
-to the [project inbox](../service/README.md#proposal-inbox); submissions wait for
-maintainer review and the normal catalog publication workflow. No email account
-is connected, and no record appears automatically.
+`/contribute/` accepts proposals without a GitHub account. The form sends
+them to the [project inbox](../service/README.md#proposal-and-progress-inbox)
+for maintainer review. Maintainers publish accepted proposals through the
+catalog workflow. The inbox operates independently of email.
 
 To connect a deployment:
 

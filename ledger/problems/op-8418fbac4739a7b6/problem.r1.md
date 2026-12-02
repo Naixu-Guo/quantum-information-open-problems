@@ -4,7 +4,7 @@ type: "Problem"
 schemaVersion: "1.0"
 revision: 1
 createdBy: "01M1VDQX7KEACQQ8KY2HZ5DTFK"
-createdAt: "2026-11-26T22:14:13.511Z"
+createdAt: "2026-12-02T00:24:44.459Z"
 role: "primary"
 parentProblemId: null
 parentClauseId: null

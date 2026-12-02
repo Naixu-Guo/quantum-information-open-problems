@@ -20,7 +20,7 @@
     "posed": null,
     "areaIds": [
       "quantum-resource-theory",
-      "quantum-algorithm"
+      "quantum-algorithms"
     ],
     "topicIds": [
       "quantum-state-preparation",
@@ -38,7 +38,7 @@
   "status": "Unsolved",
   "fields": [
     "Quantum Resource Theory",
-    "Quantum algorithm"
+    "Quantum Algorithms"
   ],
   "topics": [
     "Quantum state preparation",
