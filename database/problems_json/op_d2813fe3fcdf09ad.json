@@ -19,8 +19,8 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-communication",
-      "quantum-cryptography"
+      "quantum-information-theory",
+      "cryptography"
     ],
     "topicIds": [
       "private-capacity",
@@ -38,8 +38,8 @@
   "title": "Private capacity of the qubit depolarizing channel",
   "status": "Unsolved",
   "fields": [
-    "Quantum Communication",
-    "Quantum Cryptography"
+    "Quantum Information Theory",
+    "Cryptography"
   ],
   "topics": [
     "Private capacity",

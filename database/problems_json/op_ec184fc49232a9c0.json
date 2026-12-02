@@ -21,7 +21,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-algorithm",
+      "quantum-complexity",
       "quantum-resource-theory"
     ],
     "topicIds": [
@@ -36,7 +36,7 @@
   "title": "Constant trace-distance separability testing",
   "status": "Unsolved",
   "fields": [
-    "Quantum algorithm",
+    "Quantum Complexity",
     "Quantum Resource Theory"
   ],
   "topics": [

@@ -21,7 +21,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-algorithm"
+      "quantum-algorithms"
     ],
     "topicIds": [
       "quantum-state-preparation",
@@ -36,7 +36,7 @@
   "title": "Collective cost of tensor-power state preparation",
   "status": "Unsolved",
   "fields": [
-    "Quantum algorithm"
+    "Quantum Algorithms"
   ],
   "topics": [
     "Quantum state preparation",
