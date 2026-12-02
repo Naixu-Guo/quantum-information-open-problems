@@ -19,7 +19,7 @@
     "origin": "derived",
     "posed": null,
     "areaIds": [
-      "quantum-cryptography",
+      "cryptography",
       "quantum-information-theory"
     ],
     "topicIds": [
@@ -38,7 +38,7 @@
   "title": "Superactivation of two-way secret-key capacity",
   "status": "Unsolved",
   "fields": [
-    "Quantum Cryptography",
+    "Cryptography",
     "Quantum Information Theory"
   ],
   "topics": [

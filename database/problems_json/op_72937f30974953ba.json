@@ -19,7 +19,7 @@
     "origin": "editor-formulated",
     "posed": null,
     "areaIds": [
-      "quantum-computation"
+      "quantum-algorithms"
     ],
     "topicIds": [
       "random-circuit-sampling",
@@ -33,7 +33,7 @@
   "title": "Conditional-correlation decay in amplitude-damped random circuits",
   "status": "Unsolved",
   "fields": [
-    "Quantum Computation"
+    "Quantum Algorithms"
   ],
   "topics": [
     "Random circuit sampling",

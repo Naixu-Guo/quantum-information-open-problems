@@ -29,6 +29,7 @@ database/            The content. One JSON record per problem, its TeX form, and
   metadata.json             Pinned identifier crosswalk, provenance, and migration epoch.
   actors.json               The system actor responsible for the metadata migration.
   _template.json, _template.tex
+  WRITING_GUIDE.md           Writing conventions for TeX and HTML problem items.
   README.md
 site/                The static-site generator (no dependencies beyond Node).
   build.mjs          Validates every record and writes the site to dist/.
@@ -47,7 +48,9 @@ scripts/             Maintenance helpers.
 dist/                Generated site. Ignored by git; rebuilt by the build.
 ```
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md) for writing problem records.
+Read the [problem writing guide](../database/WRITING_GUIDE.md) for TeX and HTML
+content and [CONTRIBUTING.md](../CONTRIBUTING.md) for record fields and the
+contribution workflow.
 Backend and component documentation lives in the [service guide](../service/README.md),
 [web app guide](../web/README.md), [contract guide](../contract/README.md), and
 [MCP adapter guide](../mcp/README.md).
@@ -107,7 +110,8 @@ well as the contract dependencies. The static-site build itself needs neither.
 1. Run `node scripts/new-problem-id.mjs --create` to create a record scaffold
    in `database/problems_json/` with fresh permanent identifiers. Use
    `database/_template.json` as a format reference; do not reuse its example IDs.
-2. Fill in the fields following [CONTRIBUTING.md](../CONTRIBUTING.md).
+2. Fill in the fields following [CONTRIBUTING.md](../CONTRIBUTING.md) and the
+   [problem writing guide](../database/WRITING_GUIDE.md).
 3. Run `node scripts/migrate-metadata.mjs` to initialize metadata and sync
    taxonomy IDs, then `node scripts/sync-tex.mjs` to write `database/problems_tex/<id>.tex`,
    then `node site/build.mjs`, and check the generated page.

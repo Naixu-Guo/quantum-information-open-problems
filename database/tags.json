@@ -1,13 +1,14 @@
 {
   "fields": [
-    "Quantum Computation",
+    "Quantum Algorithms",
+    "Quantum Complexity",
     "Quantum Information Theory",
-    "Quantum Statistical Inference",
-    "Quantum Cryptography",
+    "Quantum Learning and Tomography",
+    "Cryptography",
     "Quantum Resource Theory",
     "Quantum Error Correction",
     "Quantum Foundations",
-    "Quantum Dynamics and Many-Body Theory"
+    "Quantum Many-Body Theory"
   ],
   "topics": [
     "Absolutely maximally entangled states",

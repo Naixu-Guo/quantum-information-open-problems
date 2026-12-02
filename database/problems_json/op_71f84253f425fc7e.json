@@ -19,7 +19,7 @@
     "origin": "derived",
     "posed": null,
     "areaIds": [
-      "quantum-dynamics-and-many-body-theory"
+      "quantum-many-body-theory"
     ],
     "topicIds": [
       "gaussian-quantum-information",
@@ -33,7 +33,7 @@
   "title": "Strict stationary squeezing limit for one-mode thermal diffusion",
   "status": "Solved",
   "fields": [
-    "Quantum Dynamics and Many-Body Theory"
+    "Quantum Many-Body Theory"
   ],
   "topics": [
     "Gaussian quantum information",

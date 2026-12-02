@@ -21,7 +21,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-cryptography",
+      "cryptography",
       "quantum-resource-theory"
     ],
     "topicIds": [
@@ -37,7 +37,7 @@
   "title": "Secret key from every entangled state",
   "status": "Solved",
   "fields": [
-    "Quantum Cryptography",
+    "Cryptography",
     "Quantum Resource Theory"
   ],
   "topics": [

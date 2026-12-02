@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-computation"
+      "quantum-complexity"
     ],
     "topicIds": [
       "computational-complexity-and-computability",
@@ -34,7 +34,7 @@
   "title": "Average-case approximation hardness of random-circuit output probabilities",
   "status": "Unsolved",
   "fields": [
-    "Quantum Computation"
+    "Quantum Complexity"
   ],
   "topics": [
     "Computational complexity and computability",

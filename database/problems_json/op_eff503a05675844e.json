@@ -19,7 +19,7 @@
     "origin": "editor-formulated",
     "posed": null,
     "areaIds": [
-      "quantum-dynamics-and-many-body-theory"
+      "quantum-many-body-theory"
     ],
     "topicIds": [
       "quantum-thermodynamics",
@@ -33,7 +33,7 @@
   "title": "Exact constant-bond PEPS mixtures for two-dimensional Gibbs states",
   "status": "Unsolved",
   "fields": [
-    "Quantum Dynamics and Many-Body Theory"
+    "Quantum Many-Body Theory"
   ],
   "topics": [
     "Quantum thermodynamics",

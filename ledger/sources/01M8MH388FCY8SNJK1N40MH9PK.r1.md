@@ -3,7 +3,7 @@ id: "01M8MH388FCY8SNJK1N40MH9PK"
 schemaVersion: "1.0"
 revision: 1
 createdBy: "01M1VDQX7KEACQQ8KY2HZ5DTFK"
-createdAt: "2026-11-29T20:49:11.596Z"
+createdAt: "2026-12-02T00:22:12.646Z"
 type: "Source"
 title: "CGLMP measurements need not maximize statistical strength"
 kind: "paper"

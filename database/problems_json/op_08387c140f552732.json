@@ -21,7 +21,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-statistical-inference",
+      "quantum-learning-and-tomography",
       "quantum-information-theory"
     ],
     "topicIds": [
@@ -38,7 +38,7 @@
   "title": "Fixed-error parallel Stein lemma for quantum channels",
   "status": "Unsolved",
   "fields": [
-    "Quantum Statistical Inference",
+    "Quantum Learning and Tomography",
     "Quantum Information Theory"
   ],
   "topics": [

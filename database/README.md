@@ -32,6 +32,8 @@ This directory is the only content source of the QIQCOP Zoo website.
   classifying a problem.
 - `_template.json` and `_template.tex`: the required structure of a record in
   each form.
+- [WRITING_GUIDE.md](WRITING_GUIDE.md) defines the prose, mathematical notation,
+  equation, citation, and presentation rules for TeX and HTML problem items.
 - `metadata.json`: the pinned identifier crosswalk, matching provenance, and
   metadata migration epoch. Existing main identifiers are reused only for
   confirmed matches; other records receive stable new ULIDs. The original
@@ -78,5 +80,6 @@ of this database's authored field and topic names. The ledger taxonomy
 preserves their independence.
 
 Run `node site/build.mjs` after any change; the build validates every record
-and fails on schema violations. See `../CONTRIBUTING.md` for the writing
-rules.
+and fails on schema violations. Follow [WRITING_GUIDE.md](WRITING_GUIDE.md)
+for writing rules and [CONTRIBUTING.md](../CONTRIBUTING.md) for the contribution
+workflow.

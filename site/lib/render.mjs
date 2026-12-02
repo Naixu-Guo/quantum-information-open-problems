@@ -649,9 +649,10 @@ export function renderTagsIndex({ config, root, taxonomy, fieldCounts, topicCoun
   });
 }
 
-export function renderTagPage({ config, root, kind, tag, tagSlug = slug(tag), historical = false, records, related }) {
+export function renderTagPage({ config, root, kind, tag, tagSlug = slug(tag), historical = false, records, related, successors = [] }) {
   const meta = TAG_KINDS[kind];
   const label = historical ? tag : tagLabel(tag, kind);
+  const kindLabel = historical ? "Historical classification" : successors.length ? "Former field" : meta.label;
   const otherKind = kind === "field" ? "topic" : "field";
   const counts = { unsolved: 0, solved: 0 };
   for (const record of records) counts[record.statusSlug] += 1;
@@ -660,9 +661,10 @@ export function renderTagPage({ config, root, kind, tag, tagSlug = slug(tag), hi
     <section class="section-shell">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="${root}">Zoo</a><span aria-hidden="true">›</span><a href="${root}tags/">Fields and topics</a><span aria-hidden="true">›</span><span>${escape(label)}</span></nav>
       <div class="section-heading">
-        <div><p class="section-index">${historical ? "Historical classification" : meta.label}</p><h1>${escape(label)}</h1></div>
+        <div><p class="section-index">${kindLabel}</p><h1>${escape(label)}</h1></div>
         <p>${records.length} record${records.length === 1 ? "" : "s"}: ${counts.unsolved} unsolved, ${counts.solved} solved. <a class="text-link" href="${root}problems/?${historical ? "legacyTag" : kind}=${encodeURIComponent(tagSlug)}">Filter the catalog by this ${historical ? "historical classification" : kind} →</a></p>
       </div>
+      ${successors.length ? `<p>This field was split into ${successors.map(name => tagLink(name, root, "field")).join(" and ")}. Records from both fields are listed below.</p>` : ""}
       ${relatedEntries.length ? `<div class="top-tags tag-page-related">
         <span class="top-tags-label">${kind === "field" ? "Topics on these records" : "Fields of these problems"}</span>
         <ul class="tag-list">${relatedEntries.map(([name, count]) => `<li>${tagLink(name, root, otherKind, count)}</li>`).join("")}</ul>
@@ -673,7 +675,7 @@ export function renderTagPage({ config, root, kind, tag, tagSlug = slug(tag), hi
     </section>`;
   return layout({
     config, root, path: `tag/${tagSlug}/`, current: "tags",
-    title: `${label} · ${historical ? "Historical classification" : meta.label}`,
+    title: `${label} · ${kindLabel}`,
     description: historical ? `${records.length} records from the historical classification “${label}” of the ${config.shortName}.` : `${records.length} problem records in the ${kind} “${label}” of the ${config.shortName}.`,
     body, bodyClass: "page-tag"
   });
@@ -785,7 +787,7 @@ export function renderAbout({ config, root, dates }) {
         <h2 id="contributions"><span id="credits">Contributions</span></h2>
         <div class="prose-body">
           <p>This project is developed and maintained by Bikun Li, Qicheng Tang, Changhao Li, Chengkai Zhu, Minbo Gao, Zhong-Xia Shang, Bin Cheng, Shihao Ru, and Naixu Guo.</p>
-          <p>We thank <a href="https://github.com/yujie4phy" rel="noreferrer">Yujie Zhang</a> (University of Waterloo) for proposing the Quantum Foundations field and the field and topic refinements in <a href="${config.repositoryUrl}/issues/125" rel="noreferrer">issue #125</a>.</p>
+          <p>We thank <a href="https://github.com/yujie4phy" rel="noreferrer">Yujie Zhang</a> for suggesting the <a href="${config.repositoryUrl}/issues/125">Quantum Foundations field</a>.</p>
           <p>We thank <a href="https://gauge-forge.com/" rel="noreferrer">GaugeForge</a> for its financial support of this project.</p>
           <p>Mathematics is typeset with <a href="https://www.mathjax.org/" rel="noreferrer">MathJax</a>.</p>
         </div>`;

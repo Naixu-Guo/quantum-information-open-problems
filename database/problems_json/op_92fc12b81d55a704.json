@@ -19,8 +19,8 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-dynamics-and-many-body-theory",
-      "quantum-computation"
+      "quantum-many-body-theory",
+      "quantum-algorithms"
     ],
     "topicIds": [
       "quantum-thermodynamics",
@@ -35,8 +35,8 @@
   "title": "Uniform modified log-Sobolev constant for one-dimensional Gibbs samplers",
   "status": "Unsolved",
   "fields": [
-    "Quantum Dynamics and Many-Body Theory",
-    "Quantum Computation"
+    "Quantum Many-Body Theory",
+    "Quantum Algorithms"
   ],
   "topics": [
     "Quantum thermodynamics",
