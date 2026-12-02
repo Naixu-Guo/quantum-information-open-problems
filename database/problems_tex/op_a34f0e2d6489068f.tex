@@ -50,7 +50,7 @@ resolved.
 
 \subsection*{Status}
 
-Unsolved
+Solved
 
 \subsection*{Source}
 
@@ -78,6 +78,14 @@ CGLMP measurement construction for a fixed maximally entangled state
   does not prove Eq.~\eqref{eq:p25-cglmp-statistical-optimum} for arbitrary
   $d$
   \sourcecite{ref:p25-gill}{Gil07}.
+
+  \item Zhang gives a counterexample at $d=4$ using $\lvert\Phi_4\rangle=\lvert\Phi_2\rangle^{\otimes2}$ after regrouping the local qubits. Alice measures both qubits with $A_0=Z$ or $A_1=X$, and Bob uses $B_0=(Z+X)/\sqrt2$ or $B_1=(Z-X)/\sqrt2$. Each party uses the same setting on both qubits and reports the two outcome bits as one four-valued outcome. These are two rank-one projective settings per party on the prescribed state. Theorem~1 proves, in bits,
+\begin{equation}
+  S^\star(p_T)>0.087>0.065>S^\star(p_{\mathrm{CGLMP}}),
+  \qquad d=4,
+  \label{eq:p25-cglmp-counterexample}
+\end{equation}
+where $p_T$ is the behavior of these product measurements. For uniform settings, the number $K$ of component CHSH wins obeys $\mathbb E_\ell K\leq3/2$ for every local four-outcome behavior, including correlated responses. The positive witness $f(K)=(1+2K)/4$ gives the lower bound. For the CGLMP upper bound, one explicit local mixture has the same relative entropy in every setting pair, so optimizing the setting probabilities cannot evade it. Equation~\eqref{eq:p25-cglmp-counterexample} disproves Eq.~\eqref{eq:p25-cglmp-statistical-optimum} as a universal claim \sourcecite{ref:p25-zhang}{Zha26}. \href{https://github.com/Naixu-Guo/quantum-open-problems/issues/117}{GitHub \#117}.
 \end{itemize}
 
 \subsection*{References}
@@ -105,14 +113,16 @@ CGLMP measurement construction for a fixed maximally entangled state
   Notes--Monograph Series \textbf{55}, 135--148 (2007).
   \href{https://doi.org/10.1214/074921707000000328}{doi:10.1214/074921707000000328};
   \href{https://arxiv.org/abs/math/0610115}{arXiv:math/0610115}.
+
+  \item[\textup{[Zha26]}]\label{ref:p25-zhang}
+  Y. Zhang, “CGLMP measurements need not maximize statistical strength,” Preprint, manuscript version~1.0 (28 September 2026), manuscript~15 in \emph{Agentic Proofs for QIQC: Collected Manuscripts}, collection version~1.1.
+\href{https://zenodo.org/records/23022433/files/cglmp-statistical-strength.pdf}{Manuscript};
+\href{https://doi.org/10.5281/zenodo.23022433}{collection doi:10.5281/zenodo.23022433}.
 \end{enumerate}
 
 \subsection*{Comment}
 
-The remaining gap is a global proof or counterexample to
-Eq.~\eqref{eq:p25-cglmp-statistical-optimum} for arbitrary $d$.  The shared
-state is fixed; this differs from joint state--measurement optimization and
-from \href{https://qiqc-op.com/problem/op_ccd560469b815618/}{maximizing the linear CGLMP violation}.
+The universal statistical-strength conjecture is false because the admissible $d=4$ measurements in Eq.~\eqref{eq:p25-cglmp-counterexample} outperform the standard CGLMP measurements on the same fixed state. The result does not determine the exact optimal measurements or strengths, or settle optimality in every other dimension. The cited resolution is a preprint result \sourcecite{ref:p25-zhang}{Zha26}. This question remains distinct from \href{https://qiqc-op.com/problem/op_ccd560469b815618/}{maximizing the linear CGLMP violation}.
 
 \subsection*{Field}
 
