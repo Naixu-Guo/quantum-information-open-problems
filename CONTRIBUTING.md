@@ -16,6 +16,10 @@ draft is restored while that option is unavailable, the form keeps the draft
 and prevents sending it with named credit. The rest of this guide is for
 people who write the record themselves.
 
+Read the [problem writing guide](database/WRITING_GUIDE.md) before writing or
+revising an item in TeX or HTML. It defines the conventions for prose,
+mathematical symbols, equations, citations, and HTML presentation.
+
 For an existing problem, use [Submit a progress report](https://qiqc-op.com/contribute/progress/).
 Every new research report requires an archival manuscript or paper link.
 Catalog PRs additionally recognize only the exact source exception documented
@@ -31,11 +35,15 @@ The site documents reports without refereeing their proofs; only the maintainer
 team determines Solved/Unsolved. See the [research progress policy](docs/RESEARCH_PROGRESS_POLICY.md)
 for eligible sources, historical reports, and ordinary correction requests.
 
-For agent-assisted additions and revisions, follow the repository's
-[writing-open-problems skill](.claude/skills/writing-open-problems/SKILL.md).
-It covers primary-source verification, semantic duplicate checks, the current
-JSON format, and synchronization of derived outputs. Use the supplied sources
-and ask only for information needed to make the question or attribution precise.
+Before creating a record, search the catalog by title, alternate terminology,
+and source identifiers. Compare the hypotheses and the requested result for
+each close match. If the same question already has a record, update it under
+its existing ID.
+
+Check the attribution and scope of each reported result against its primary
+source. Cite a section, theorem, or equation when available. In the Source
+field, distinguish a question posed by the authors from one inferred from a
+limitation in their paper or formulated by a contributor.
 
 ## Mathematics in submission forms
 
@@ -199,8 +207,8 @@ API/MCP counts. Deleting the active JSON alone is incomplete.
 
 ## Fields and topics
 
-A **field** is one of the seven research areas in `database/tags.json`;
-a **topic** names the central question, resource, or operational task.
+A **field** is a broad research area listed in `database/tags.json`.
+A **topic** names the central question, resource, or operational task.
 Use [the taxonomy guide](database/TAXONOMY.md) for field boundaries and
 examples. Give a problem one primary field and a second only when its
 statement materially spans both, then one to five topics that help a reader
@@ -213,27 +221,16 @@ A new topic should express a useful distinction absent from the registry and
 arrive with its first problem in the same pull request. Keep the registered fields
 fixed unless a maintainer requests a taxonomy revision. Every renamed or
 removed tag must be reconciled across all records, metadata, TeX, and ledger
-exports in the same change.
+exports in the same change. Add renamed field slugs to
+[`shared/field-aliases.json`](shared/field-aliases.json) to preserve existing
+links and filters.
 
 ## Writing rules
 
-- Begin with the open question in one direct sentence, then give only the
-  definitions and notation needed to make it precise. State domains,
-  hypotheses, parameter ranges, and quantifier order explicitly.
-- Number every displayed equation with `\begin{equation}...\label{eq:...}`
-  and cite it with `\eqref`. Unlabeled displays fail the build.
-- Document actual research-progress reports with their relevant sources.
-  Use compact direct hyperlinks for historical GitHub reports, including partial,
-  disputed, closed, or withdrawn reports; add only a brief qualifier when needed.
-  Preserve provenance in the linked thread and inventory without repeating dates,
-  author details, or review discussion in the panel. Do not present inclusion as
-  verification of the mathematics or import internal editorial or engineering work.
-- Use alpha-style keys such as `[BDSW96]` and cite every reference at least
-  once with `\sourcecite`. Every citation must point to an entry in the same
-  record.
-- Do not refer to other problems in the statement; put relations in Comment.
-- Labels are local to a record. Use a prefix unique to the record (for example
-  `eq:a1b2-capacity`) to keep them readable.
+Follow [database/WRITING_GUIDE.md](database/WRITING_GUIDE.md) for problem prose,
+mathematical notation, inline math, displayed equations, references, and HTML
+presentation.
+Use [database/_template.tex](database/_template.tex) for the section layout.
 
 ## Status semantics
 
@@ -255,16 +252,9 @@ existing progress entries. Progress on a nearby variant does not set a status.
 
 ## Supported TeX
 
-Text mode supports the constructs used by the collection: `\emph`, `\textbf`,
-`\texttt`, `\textup`, `\href`, `\url`, quotes and dashes, accents
-(`\'e`, `\"u`, `\v{s}`, `\.{Z}`, ...), `\ss`, `\l`, `\L`, `\DJ`, `\newline`,
-`itemize` and `enumerate`, `\sourcecite`, and `\eqref`. Mathematics passes
-through to MathJax with record-local equation references resolved. External
-`\\href` and `\\url` targets must be absolute `http://` or `https://` URLs;
-the build checks these targets in prose, references, and mathematics.
-An unsupported text-mode command stops the build
-with the offending fragment; extend `site/lib/tex.mjs` if a new construct is
-genuinely needed.
+See [Supported TeX and HTML rendering](database/WRITING_GUIDE.md#supported-tex-and-html-rendering)
+in the problem writing guide for supported commands, MathJax behavior, and link
+and macro restrictions.
 
 ## Reporting progress without a pull request
 
@@ -290,6 +280,8 @@ references, and source URL; it does not classify author-hosted PDFs as archival.
 
 ## Required reviews and checks
 
+Use your own Git identity for commits and credit human contributors in the PR.
+
 Changes to main require a PR, resolved review threads, and all four CI checks
 against the latest main. `@Naixu-Guo` is the sole code owner and the only account
 allowed to merge into main. Collaborators can submit PRs and review each other's
@@ -300,6 +292,3 @@ The owner can merge an explicitly authorized PR directly through an owner-only
 PR bypass, including PRs they authored or last pushed. CI checks and resolved
 review threads still apply. See [security operations](docs/SECURITY_OPERATIONS.md) for the merge policy
 and deployment boundaries.
-
-Do not define TeX macros or aliases in records: write expressions with standard
-commands, using `\operatorname` for named operators.

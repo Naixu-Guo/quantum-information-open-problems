@@ -19,8 +19,8 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-metrology",
-      "quantum-communication"
+      "quantum-information-theory",
+      "quantum-learning-and-tomography"
     ],
     "topicIds": [
       "channel-discrimination",
@@ -35,8 +35,8 @@
   "title": "Amortization collapse for superchannel divergences",
   "status": "Solved",
   "fields": [
-    "Quantum metrology",
-    "Quantum Communication"
+    "Quantum Information Theory",
+    "Quantum Learning and Tomography"
   ],
   "topics": [
     "Channel discrimination",

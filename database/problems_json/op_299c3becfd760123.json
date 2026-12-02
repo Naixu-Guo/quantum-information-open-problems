@@ -21,7 +21,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-cryptography",
+      "cryptography",
       "quantum-foundations"
     ],
     "topicIds": [
@@ -37,7 +37,7 @@
   "title": "Secret key from every Bell-nonlocal behavior",
   "status": "Unsolved",
   "fields": [
-    "Quantum Cryptography",
+    "Cryptography",
     "Quantum Foundations"
   ],
   "topics": [

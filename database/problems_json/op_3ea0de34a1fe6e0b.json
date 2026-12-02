@@ -19,8 +19,8 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-communication",
-      "quantum-cryptography"
+      "quantum-information-theory",
+      "cryptography"
     ],
     "topicIds": [
       "quantum-capacity",
@@ -35,8 +35,8 @@
   "title": "Universal finite truncation of quantum and private capacities",
   "status": "Solved",
   "fields": [
-    "Quantum Communication",
-    "Quantum Cryptography"
+    "Quantum Information Theory",
+    "Cryptography"
   ],
   "topics": [
     "Quantum capacity",

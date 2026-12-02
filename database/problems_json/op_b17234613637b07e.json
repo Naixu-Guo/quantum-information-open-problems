@@ -19,8 +19,8 @@
     "origin": "editor-formulated",
     "posed": null,
     "areaIds": [
-      "quantum-metrology",
-      "quantum-algorithm"
+      "quantum-learning-and-tomography",
+      "quantum-algorithms"
     ],
     "topicIds": [
       "quantum-hypothesis-testing",
@@ -35,8 +35,8 @@
   "title": "Single-copy identity testing of local Gibbs states",
   "status": "Unsolved",
   "fields": [
-    "Quantum metrology",
-    "Quantum algorithm"
+    "Quantum Learning and Tomography",
+    "Quantum Algorithms"
   ],
   "topics": [
     "Quantum hypothesis testing",

@@ -20,7 +20,7 @@
     "posed": null,
     "areaIds": [
       "quantum-error-correction",
-      "quantum-algorithm"
+      "quantum-algorithms"
     ],
     "topicIds": [
       "quantum-ldpc-codes",
@@ -35,7 +35,7 @@
   "status": "Unsolved",
   "fields": [
     "Quantum Error Correction",
-    "Quantum algorithm"
+    "Quantum Algorithms"
   ],
   "topics": [
     "Quantum LDPC codes",

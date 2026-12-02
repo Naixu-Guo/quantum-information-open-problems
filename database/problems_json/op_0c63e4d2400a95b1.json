@@ -19,7 +19,7 @@
     "origin": "source-stated",
     "posed": null,
     "areaIds": [
-      "quantum-metrology",
+      "quantum-learning-and-tomography",
       "quantum-resource-theory"
     ],
     "topicIds": [
@@ -34,7 +34,7 @@
   "title": "LOCC discrimination of three maximally entangled states",
   "status": "Unsolved",
   "fields": [
-    "Quantum metrology",
+    "Quantum Learning and Tomography",
     "Quantum Resource Theory"
   ],
   "topics": [
