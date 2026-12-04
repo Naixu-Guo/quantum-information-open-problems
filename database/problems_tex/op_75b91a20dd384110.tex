@@ -1,7 +1,7 @@
 % Problem record op_75b91a20dd384110. This TeX file is derived from
 % database/problems_json/op_75b91a20dd384110.json by scripts/sync-tex.mjs; edit the JSON record
 % and rerun the script rather than editing this file.
-\section{Closed-form exact PPT distillable entanglement}
+\section{Find exact PPT distillable entanglement}
 \label{sec:op_75b91a20dd384110}
 
 \paragraph{Problem.}
@@ -29,9 +29,10 @@ regularized exact PPT distillable entanglement:
   =\lim_{n\to\infty}-\frac1n\log_2W_0(P^{\otimes n}).
   \label{eq:75b9-regularized}
 \end{equation}
-Is there a single-letter, efficiently computable formula, for example a
-semidefinite program in $P$ alone, that equals
-Eq.~\eqref{eq:75b9-regularized} for every bipartite state?
+Find an exact, efficiently computable characterization of
+Eq.~\eqref{eq:75b9-regularized} for every bipartite state.
+A single-letter expression, an exact formula, or a semidefinite program
+in $P$ alone is an acceptable answer.
 
 \subsection*{Status}
 
@@ -39,9 +40,9 @@ Unsolved
 
 \subsection*{Source}
 
-Zhu and Wang disprove the previously conjectured formula and state that
-determining the closed form of the exact PPT distillable entanglement
-remains open \sourcecite{ref:75b9-zhu-wang}{ZW26}.
+Zhu and Wang disprove the previously conjectured formula and leave
+the determination of the exact PPT distillable entanglement open
+\sourcecite{ref:75b9-zhu-wang}{ZW26}.
 
 \subsection*{Progress}
 
@@ -120,12 +121,14 @@ remains open \sourcecite{ref:75b9-zhu-wang}{ZW26}.
 
 \subsection*{Comment}
 
-The former candidate formula is disproved, but the support quantity whose
-regularization gives the exact zero-error rate in
-Eq.~\eqref{eq:75b9-regularized} has no known closed form.  The remaining
-task is to find a tensor-stable relaxation of Eq.~\eqref{eq:75b9-one-shot}
-that retains the identity-on-support constraint and equals the regularized
-rate, or to show that no single-letter formula exists.
+The former min-Rains candidate is disproved. The remaining task is to
+characterize the regularized exact zero-error rate in
+Eq.~\eqref{eq:75b9-regularized}. A single-letter expression, an exact
+formula, or a semidefinite program in the original support projector $P$
+would count as a solution if its equality to this rate is proved for every
+bipartite state. The known SDP in
+Eq.~\eqref{eq:75b9-one-shot} characterizes the one-shot rate; its
+tensor-power regularization defines the quantity sought here.
 
 \subsection*{Field}
 
