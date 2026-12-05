@@ -35,13 +35,16 @@ JSON escaping, TeX imports, and synchronization.
   renders as $\mathsf{BQP}$.
 - Use explicit norm delimiters, such as `$\lVert A\rVert_\infty$` for
   $\lVert A\rVert_\infty$.
-- Use $\ket{...}$ and $\bra{...}$ for quantum state vectors.
-- Use $:=$ for definitions.
+- Use the forms `$\ket{\psi}$` and `$\bra{\psi}$` for quantum state vectors.
+- Use literal `$:=$` for definitions in TeX and Markdown mathematics.
 - For one-sided limits of real variables, use $x \to a^+$ or $x \to a^-$.
   When an existing arrow encodes monotone convergence, retain the monotonicity
   explicitly in the hypotheses or prose.
 - Use standard TeX commands and write named operators with `\operatorname`,
   as in `\operatorname{tr}` and `\operatorname{supp}`.
+- Both `\operatorname{tr}` and `\operatorname{Tr}` are allowed for traces
+  and partial traces, as in $\operatorname{tr}(\rho)$ and
+  $\operatorname{Tr}_B(\rho_{AB})$.
 - Use $\succ$, $\succeq$, $\prec$, and $\preceq$ for the Löwner order
   on Hermitian matrices of the same size. The relation $A\succeq B$ means
   that $A-B$ is positive semidefinite, and $A\succ B$ means that $A-B$ is
@@ -56,7 +59,14 @@ JSON escaping, TeX imports, and synchronization.
   numerical values when revising an existing item.
 - Always use $\arctan$, $\arcsin$, $\arccos$, and so on for the inverse
   trigonometric functions.
-
+- Use $\subseteq$ for inclusion and $\subsetneq$ for strict inclusion.
+- Write inner products as `$\langle\phi|\psi\rangle$` and outer products as
+  `$\ket{\psi}\bra{\phi}$`.
+- Use $\varepsilon$ in preference to $\epsilon$.
+- Prefer $\rho$ to $\varrho$ and $\ell$ to $l$ when the notation is
+  unambiguous.
+- Write vectors as $\mathbf{x}$ or $\boldsymbol{\alpha}$ using `\mathbf`
+  or `\boldsymbol`.
 
 ## Displayed equations and labels
 
@@ -153,8 +163,10 @@ loader script. Enable dollar-delimited inline mathematics with
 `inlineMath: [["$", "$"]]`. Use numbered, labeled equation environments and
 configure `tags: "ams"` when MathJax assigns the equation numbers. Make the
 notation commands used by the item, including `\ket` and `\bra`, available
-through its MathJax setup. Check inline formulas, displayed equations, and
-equation references in the browser.
+through its MathJax setup. Use literal `$:=$` so definitions render without
+an extra macro. Check inline formulas, displayed equations, and equation
+references in the browser for parser errors and undefined commands, which
+can appear in red.
 
 ## Checking edits
 
